@@ -1,0 +1,335 @@
+/* ==========================================================
+   Bean & Leaf Café: styles.css
+   Lesson 11 outcomes: image sizes, float, centering,
+   backgrounds (repeat, position, size, attachment),
+   shorthand, gradients, sprite rollover, gallery.
+   Palette:
+     cream    #fff8e7     espresso #3b2a20
+     caramel  #c8873a     matcha   #4d7c5a
+   NOTE: paths in CSS start from THIS file, so images use ../images/
+   ========================================================== */
+
+/* ---------- 1. Base rules (Lessons 6, 7 and 9) ---------- */
+* {
+  box-sizing: border-box;            /* simple width math (Lesson 9) */
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3b2a20;
+  /* Background: fallback color first, then a repeating pattern */
+  background-color: #fff8e7;
+  background-image: url("pattern.png");
+  background-repeat: repeat;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.75rem;
+  color: #4d7c5a;
+}
+
+a {
+  color: #4d7c5a;
+  text-decoration: underline;
+}
+
+/* ---------- 2. Image sizing: never stretch (Lesson 11) ---------- */
+img {
+  max-width: 100%;                   /* never wider than its parent */
+  height: auto;                      /* keep the shape */
+}
+
+.img-large  { width: 400px; }
+.img-medium { width: 220px; }
+.img-small  { width: 100px; }
+
+/* ---------- 3. Header and navigation ---------- */
+.site-header {
+  padding: 32px 16px 16px;
+  text-align: center;
+  /* Gradient with a fallback color (Lesson 11) */
+  background-color: #3b2a20;
+  background-image: linear-gradient(#3b2a20, #6b4a34);
+  color: #fff8e7;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2.25rem;
+}
+
+.tagline {
+  margin: 4px 0 16px;
+  font-style: italic;
+}
+
+.nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list li {
+  display: inline;                   /* horizontal menu (Lesson 9) */
+  margin: 0 12px;
+}
+
+.nav-list a {
+  color: #fff8e7;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover {
+  border-bottom-color: #c8873a;      /* clear hover cue */
+}
+
+/* ---------- 4. Page container ---------- */
+main {
+  max-width: 960px;
+  margin: 0 auto;                    /* center the page (Lesson 9) */
+  padding: 0 16px 32px;
+}
+
+.panel {
+  display: flow-root;                /* lets the panel contain floated images */
+  margin: 24px 0;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e5dccb;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(59, 42, 32, 0.2);
+}
+
+/* ---------- 5. Hero: background shorthand, overlay, cover ---------- */
+/* Layers (top to bottom): dark overlay, then the picture.
+   The overlay keeps the white text readable on the picture.
+   Careful: a background shorthand resets background-color,
+   so the fallback color is written inside the shorthand. */
+.hero {
+  margin-top: 24px;
+  padding: 72px 24px;
+  text-align: center;
+  color: #ffffff;
+  border-radius: 12px;
+  /* Shorthand: the fallback color goes in the LAST layer */
+  background:
+    linear-gradient(rgba(59, 42, 32, 0.65), rgba(59, 42, 32, 0.65)),
+    url("coffee.png") center / cover no-repeat #3b2a20;
+}
+
+.hero h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 2.25rem;
+}
+
+.lead {
+  margin: 0 0 24px;
+  font-size: 1.2em;
+}
+
+/* ---------- 6. Sprite rollover button (Lesson 11) ---------- */
+/* One image holds three states, 40px apart. The link is a 174 x 36 window.
+   The words are in the picture, so the link text is moved out of view
+   (still available to screen readers). */
+a.button {
+  display: inline-block;
+  width: 174px;
+  height: 36px;
+  overflow: hidden;
+  text-indent: -9999px;
+  background-image: url("button.png");
+  background-repeat: no-repeat;
+  background-position: 0 0;          /* normal */
+}
+
+a.button:hover {
+  background-position: 0 -40px;      /* hover */
+}
+
+a.button:active {
+  background-position: 0 -80px;      /* pressed */
+}
+
+a.button:focus {
+  outline: 3px solid #fde68a;        /* keyboard users */
+  outline-offset: 2px;
+}
+
+/* ---------- 7. Float left and right (Lesson 11) ---------- */
+.align-left {
+  float: left;
+  margin: 4px 16px 8px 0;            /* margin faces the text */
+  border-radius: 12px;
+}
+
+.align-right {
+  float: right;
+  margin: 4px 0 8px 16px;            /* margin faces the text */
+  border-radius: 12px;
+}
+
+/* ---------- 8. Menu cards (Lesson 9) ---------- */
+.cards {
+  margin: 0 -8px;
+}
+
+
+.card {
+  display: inline-block;
+  width: 190px;
+  height: 290px;
+  margin: 8px;
+  padding: 12px;
+  vertical-align: top;
+  background-color: #fffdf8;
+  border: 1px solid #e5dccb;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(59, 42, 32, 0.2);
+}
+
+
+.card h3 {
+  margin: 8px 0 4px;
+  font-size: 1.125rem;
+  color: #3b2a20;
+}
+
+.card p {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+}
+
+
+.card-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  flex-shrink: 0;
+}
+
+
+.price {
+  font-weight: 700;
+  color: #c8873a;
+}
+
+/* ---------- 9. Quote band: fixed background (Lesson 11) ---------- */
+/* background-attachment: fixed keeps the picture still while you scroll.
+   It can feel odd on phones, so use it sparingly. */
+.quote-band {
+  margin: 24px 0;
+  padding: 56px 24px;
+  text-align: center;
+  color: #ffffff;
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(30, 60, 40, 0.6), rgba(30, 60, 40, 0.6)),
+    url("man.jpg") center / cover no-repeat fixed #2f5d3f;
+}
+
+.quote-band blockquote {
+  margin: 0;
+}
+
+.quote-band p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+/* ---------- 10. Centered feature image (Lesson 11) ---------- */
+.feature {
+  margin: 0;
+  text-align: center;
+}
+
+.img-center {
+  display: block;                    /* needed for auto margins */
+  margin: 0 auto;                    /* centers the image */
+  border-radius: 12px;
+}
+
+.feature figcaption {
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ---------- 11. Gallery: figure + figcaption in a row (Lesson 11) ---------- */
+.gallery {
+  margin: 0 -8px;
+}
+
+.gallery figure {
+  display: inline-block;             /* figures sit side by side */
+  width: 190px;
+  margin: 8px;
+  vertical-align: top;
+}
+
+.gallery img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  background-color: fffdf5;
+  border-radius: 8px;
+  border-radius: 8px;
+}
+
+.gallery figcaption {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* ---------- 12. Gradient info banner (Lesson 11) ---------- */
+.info-banner {
+  padding: 24px;
+  text-align: center;
+  color: #ffffff;
+  border-radius: 12px;
+  background-color: #4d7c5a;         /* fallback */
+  background-image: linear-gradient(to right, #3b6a4a, #4d7c5a 60%, #6b9a78);
+}
+
+.info-banner p {
+  margin: 0;
+}
+
+.hours {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+}
+
+/* ---------- 13. Footer ---------- */
+.site-footer {
+  padding: 24px 16px;
+  text-align: center;
+  background-color: #3b2a20;
+  color: #fff8e7;
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.site-footer a {
+  color: #fde68a;
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bean &amp; Leaf Café | Coffee and Tea</title>
+  <!-- All styling lives in ONE external file. No style="" and no <style> tags. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER AND NAVIGATION (semantic tags, Lesson 5) ===== -->
+  <header class="site-header" id="top">
+    <h1 id="site-title">Bean &amp; Leaf Café</h1>
+    <p class="tagline">Coffee and tea, made slowly.</p>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO: background image + overlay, cover, centered (Lesson 11) ===== -->
+    <div class="hero">
+      <h2>Welcome in</h2>
+      <p class="lead">Fresh coffee, loose-leaf tea and a quiet table by the window.</p>
+      <!-- Sprite rollover button: normal, hover and active states -->
+      <a class="button" id="order-button" href="#menu">Order now</a>
+    </div>
+
+    <!-- ===== ABOUT: float left and float right (Lesson 11) ===== -->
+    <section id="about" class="panel">
+      <h2>Our Story</h2>
+      <p>
+        <img class="align-left img-large" src="man.jpg" alt="A man with a cup of coffee">
+        We opened Bean &amp; Leaf in a tiny corner shop. Every morning we roast our coffee
+        beans by hand, and every afternoon we brew tea the slow way. The picture beside this
+        paragraph is floated to the <strong>left</strong>, so the words wrap around it.
+      </p>
+      <p>
+        <img class="align-right img-medium" src="women.jpg" alt="A women with a tea">
+        Our tea comes from small farms. This picture is floated to the <strong>right</strong>.
+        Notice the margin on the side that faces the text, so the words never touch the picture.
+        Come and taste the difference between a bright green tea and a rich dark roast.
+      </p>
+    </section>
+
+    <!-- ===== MENU: cards with box model, radius and shadow (Lesson 9) ===== -->
+    <section id="menu" class="panel">
+      <h2>Menu</h2>
+      <div class="cards">
+        <article class="card">
+          <img class="card-image" src="coffee.png" alt="A cup of espresso">
+          <h3>Espresso</h3>
+          <p>Short, strong and smooth.</p>
+          <p class="price">$3.00</p>
+        </article>
+        <article class="card">
+          <img class="card-image" src="green tea.webp" alt="A cup of green tea">
+          <h3>Green Tea</h3>
+          <p>Light, grassy and fresh.</p>
+          <p class="price">$3.50</p>
+        </article>
+        <article class="card">
+          <img class="card-image" src="coffee.png" alt="A creamy latte">
+          <h3>Latte</h3>
+          <p>Espresso with warm milk.</p>
+          <p class="price">$4.50</p>
+        </article>
+        <article class="card">
+          <img class="card-image" src="tea.png" alt="A cup of spiced chai">
+          <h3>Chai</h3>
+          <p>Black tea with warm spices.</p>
+          <p class="price">$4.00</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== QUOTE BAND: background-attachment: fixed (Lesson 11) ===== -->
+    <div class="quote-band">
+      <blockquote>
+        <p>Life begins after coffee, and calms down with tea.</p>
+      </blockquote>
+    </div>
+
+    <!-- ===== FEATURE: centered image with a caption (Lesson 11) ===== -->
+    <section id="feature" class="panel">
+      <h2>Drink of the Month</h2>
+      <figure class="feature">
+        <img class="img-center img-large" src="tea.png" alt="A cup of matcha tea with steam rising">
+        <figcaption>Matcha tea, whisked by hand.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== GALLERY: figure and figcaption in a row (Lesson 11) ===== -->
+    <section id="gallery" class="panel">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <figure>
+          <img src="coffee.png" alt="Espresso in a white cup">
+          <figcaption>Espresso</figcaption>
+        </figure>
+        <figure>
+          <img src="green tea.webp" alt="Green tea in a white cup">
+          <figcaption>Green tea</figcaption>
+        </figure>
+        <figure>
+          <img src="coffee.png" alt="A latte in a white cup">
+          <figcaption>Latte</figcaption>
+        </figure>
+        <figure>
+          <img src="tea.png" alt="A cup of chai tea">
+          <figcaption>Chai</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== VISIT: gradient banner with a fallback color (Lesson 11) ===== -->
+    <section id="visit" class="panel">
+      <h2>Visit Us</h2>
+      <div class="info-banner">
+        <p class="hours">Open every day, 7am to 7pm</p>
+        <p>12 Park Road, Tokyo</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Bean &amp; Leaf Café. A practice website.</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+
+</body>
+</html>
